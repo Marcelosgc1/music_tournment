@@ -1,7 +1,7 @@
 import math
 import random
 
-from parseLastfm import *
+from imageHandler import *
 from classes import Album
 from bracket import draw_bracket
 
