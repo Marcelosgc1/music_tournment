@@ -1,11 +1,8 @@
 import csv
-from classes import *
-from pathlib import Path
-import heapq as pq
 import os
-import parseLastfm as plf
 from tournament import *
-    
+import argparse as ap
+
 
 dicUsers = {}
 dicArt = {}
@@ -16,16 +13,29 @@ artistsList = []
 albunsList = []
 tracksList = []
 
+parser = ap.ArgumentParser()
+
+parser.add_argument("--users", type=str, nargs="+", required=False, help="Arquivos CSV dos usuários", default=os.listdir("users"))
+parser.add_argument("--scrob", type=int, required=False, help="Quantidade mínima de scrobbles", default=50)
+
+args = parser.parse_args()
 
 
-for i in os.listdir("users"):
-    i = i[:-4]
-    dicUsers[i] = 0
+print(args.users)
+
+print(args.scrob)
+
+for i in args.users:
+    name = i[:-4]
+    dicUsers[name] = 0
     temp = {}
-    with open('users/' + i + '.csv', newline='', encoding='utf-8') as csvfile:
+
+
+
+    with open('users/' + i , newline='', encoding='utf-8') as csvfile:
         reader = csv.DictReader(csvfile)    
         for r in reader:
-            dicUsers[i]+=1
+            dicUsers[name]+=1
 
             if r['album_mbid'] == "":
                 if r['album'] == "":
@@ -69,11 +79,11 @@ for i in os.listdir("users"):
             #r['album'].lower().replace(' ','')
 
             if dicAlb.get(r['album_mbid']) == None:
-                dicAlb[r['album_mbid']] = Album(i, r['album'], r['album_mbid'], r['artist'])
+                dicAlb[r['album_mbid']] = Album(name, r['album'], r['album_mbid'], r['artist'])
             
             else:
-                dicAlb[r['album_mbid']].add(i)
-                if dicAlb[r['album_mbid']].total==50:
+                dicAlb[r['album_mbid']].add(name)
+                if dicAlb[r['album_mbid']].total==args.scrob:
                     albunsList.append(dicAlb[r['album_mbid']])
 
 
