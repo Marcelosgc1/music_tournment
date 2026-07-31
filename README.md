@@ -4,16 +4,18 @@
 
 pôr em seguida na pasta users/
 
-> python3 -m venv .venv/
-> source .venv/bin/activate
-> pip install -r requirements.txt
-> python3.12 main.py
+```
+python3 -m venv .venv/
+source .venv/bin/activate
+pip install -r requirements.txt
+python3.12 main.py
+```
 
 ps: talvez vc tenha algum problema com o TK eu tive uns bo mas consegui resolver. Eu quero trocar essa interface dps.
 
 ## Exemplo de uso
 
-> python3.12 main.py --users Usuario1.csv --scrob 32
+```python3.12 main.py --users Usuario1.csv --scrob 32```
 
 Aí ele só vai usar o usuário 1 e certo album só poderá participar do torneio se tiver no mínimo 32 reproduções (o default é 50) 
 
